@@ -7,6 +7,8 @@ class Parser:
         self.queue = Queue()
         self.stack = Stack()
     def parse(self):
+        self.queue = Queue()
+        self.stack = Stack()
         for char in self.text_to_parse:
             if char.isdigit():
                 self.queue.enqueue(char)
