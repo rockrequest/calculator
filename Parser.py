@@ -7,38 +7,45 @@ class Parser:
         self.queue = Queue()
         self.stack = Stack()
         self.minus_flag = True
+        self.is_digit_flag = False
     def parse(self):
         self.queue = Queue()
         self.stack = Stack()
-        for char in self.text_to_parse:
-            #אם מספר דוחף לתוך התור
-            if char.isdigit():
-                self.queue.enqueue(char)
+        num = ""
+        for i in self.text_to_parse:
+            if not (i.isdigit() or i == '.') and num != "":
+                self.queue.enqueue(num)
+                num = ""
+            if i.isdigit() or i == '.':
+                num = num + i
                 self.minus_flag = False
-            #אם זה סוגר שמאלי דוחף אותו למחסנית
-            elif(char == '('):
-                self.stack.push(char)
+            elif i == '(':
+                self.stack.push(i)
                 self.minus_flag = False
-            #אם נמצא באופרטורים וגם לא היה אופרטור לפני
-            elif char in Operator.precedence_table and self.minus_flag == False:
+            elif i in Operator.precedence_table and self.minus_flag == False:
                 #כל עוד זה לא הסוגר השמאלי והמחסנית אינה ריקה, וגם האופרטור שבמחסנית קודם או שווה לאופרטור כרגע, שים את האופרטורים מהמחסנית בתור
-                while(not self.stack.is_empty() and self.stack.top() != '(' and Operator.precedence_table[self.stack.top()] >= Operator.precedence_table[char]):
+                while not self.stack.is_empty() and self.stack.top() != '(' and Operator.precedence_table[self.stack.top()] >= Operator.precedence_table[i]:
                     self.queue.enqueue(self.stack.pop())
-                #שים את האופרטור במחסנית
-                self.stack.push(char)
+                self.stack.push(i)
                 #דגל המינוס נכון, עכשיו אפשרי שיהיה מינוס אונארי
                 self.minus_flag = True
-            elif char == '-' and self.minus_flag == True:
-                pass
-            elif(char == ')'):
+            elif i == ')':
                 while not self.stack.is_empty() and self.stack.top() != '(':
                     self.queue.enqueue(self.stack.pop())
                 if not self.stack.is_empty():
                     self.stack.pop()
+                else:
+                    raise SyntaxError("fix your writing")
+                self.minus_flag = False
+        if num != "":
+            self.queue.enqueue(num)
         while not self.stack.is_empty():
-            self.queue.enqueue(self.stack.pop())
-
+            top_op = self.stack.pop()
+            if top_op == '(':
+                raise SyntaxError("fix your writing unnecessary '('")
+            self.queue.enqueue(top_op)
         return self.queue
+
 
     def __str__(self):
         return str(self.parse())

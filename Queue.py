@@ -19,6 +19,3 @@ class Queue:
         return self.position == 0
     def __str__(self):
         return "".join(str(item) for item in self.queue)
-    def __iter__(self):
-        while not self.is_empty():
-            yield self.dequeue()

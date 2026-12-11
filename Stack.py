@@ -16,6 +16,5 @@ class Stack:
             raise IndexError('Stack is empty')
         self.position -= 1
         return self.stack.pop()
-    def __iter__(self):
-        while not self.is_empty():
-            yield self.dequeue()
+    def __str__(self):
+        return "".join(str(item) for item in self.stack)

@@ -1,15 +1,13 @@
 
 class Operator:
-    precedence_table = {'+':1, '-':1, '*':2, '/':2, '^':3,'%':4,'$':5,'&':5,'@':5,'~':6,'!':6}
+    precedence_table = {'+':1, '-':1, '*':2, '/':2, '^':3,'%':4,'$':5,'&':5,'@':5,'~':6,'!':6,'>':7}
     def __init__(self,expression:str = ""):
         self.expression = expression
         self.flag = False
     def operator(self, op, num2, num1):
         if op in self.precedence_table:
             if op == '+':
-                result = num1 + num2
-                print("this is of operator:", result)
-                return result
+                return int(num1) + int(num2)
             elif op == '-':
                 return int(num1 - num2)
             elif op == '*':
@@ -24,6 +22,8 @@ class Operator:
                 return int(num1) if int(num1) > int(num2) else int(num2)
             elif op == '@':
                 return int(num1) if int(num1) < int(num2) else int(num2)
+            elif op == '>':
+                return int(num1) - int(num2)
             return None
         else:
             raise Exception("Operator not recognized")
