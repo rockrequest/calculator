@@ -1,7 +1,8 @@
 from Calculate import Calculate
 from Parser import Parser
 def main():
-    text2 = Parser("1-5+12")
+    text = input("Enter a targil: ")
+    text2 = Parser(text)
     text3 = text2.parse()
     calculator = Calculate(text2.parse())
     print(calculator)

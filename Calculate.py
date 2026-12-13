@@ -22,10 +22,12 @@ class Calculate:
                 if not s.is_empty():
                     num2 = s.pop()
                 else:
+                    print(self.targil , "stack is empty")
                     raise Exception("invalid expression")
                 if not s.is_empty():
                     num1 = s.pop()
                 else:
+                    print(self.targil , "stack is empty")
                     raise Exception("invalid expression")
                 op = Operator()
                 result = op.operator(item, num2, num1)
