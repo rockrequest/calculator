@@ -1,6 +1,5 @@
 import operator
 from enum import Enum
-from string import digits
 
 
 class TokenType(Enum):
