@@ -1,51 +1,131 @@
+from abc import ABC, abstractmethod
 
-class Operator:
-    precedence_table = {'+':1, '-':1, '*':2, '/':2, '^':3,'%':4,'$':5,'&':5,'@':5,'~':6,'!':6,'>':7}
-    def __init__(self,expression:str = ""):
-        self.expression = expression
-        self.flag = False
-    def operator(self, op, num2, num1):
-        if op in self.precedence_table:
-            if op == '+':
-                return int(num1) + int(num2)
-            elif op == '-':
-                return int(num1 - num2)
-            elif op == '*':
-                return int(num1 * num2)
-            elif op == '/':
-                return int(num1 / num2)
-            elif op == '^':
-                return int(num1 ** num2)
-            elif op == '%':
-                return int(num1 % num2)
-            elif op == '&':
-                return int(num1) if int(num1) > int(num2) else int(num2)
-            elif op == '@':
-                return int(num1) if int(num1) < int(num2) else int(num2)
-            elif op == '>':
-                return int(num1) - int(num2)
-            return None
-        else:
-            raise Exception("Operator not recognized")
-    def calculates(self):
-        opnd1 = ""
-        opnd2 = ""
-        op = ""
-        for i in self.expression:
-            if i not in Operator.precedence_table and not self.flag:
-                opnd2 = opnd2 + i
-            if i in self.precedence_table:
-                op = i
-                self.flag = True
-            if i not in Operator.precedence_table and self.flag:
-                opnd1 = opnd1 + i
-        if opnd2.strip():
-            num2 = int(opnd2)
-        else:
-            num2 = 0
-        if opnd1.strip():
-            num1 = int(opnd1)
-        else:
-            num1 = 0
-        result = self.operator(op,num2, num1)
-        return int(result)
+class Operator(ABC):
+    def __init__(self,symbol,precedence):
+        self.symbol = symbol
+        self.precedence = precedence
+
+class BinaryOperator(Operator):
+    @abstractmethod
+    def calculate(self,num1,num2):
+        pass
+
+class UnaryOperator(Operator):
+    def __init__(self,symbol,precedence,isLeftUnary):
+        super().__init__(symbol,precedence)
+        self.isLeftUnary = isLeftUnary
+    @abstractmethod
+    def calculate(self,num1):
+        pass
+
+class Addition(BinaryOperator):
+    def __init__(self):
+        super().__init__("+",1)
+    def calculate(self,num1,num2):
+        return num1 + num2
+
+class Minus(BinaryOperator):
+    def __init__(self):
+        super().__init__("-",1)
+
+    def calculate(self,num1,num2):
+        return num1-num2
+
+class Division(BinaryOperator):
+    def __init__(self):
+        super().__init__("/", 2)
+
+    def calculate(self, num1, num2):
+        return  num1 / num2
+class Multiplication(BinaryOperator):
+    def __init__(self):
+        super().__init__("*",2)
+    def calculate(self,num1,num2):
+        return num1*num2
+class To_The_Powers(BinaryOperator):
+    def __init__(self):
+        super().__init__("^",3)
+    def calculate(self, num1, num2):
+        return num1 ** num2
+
+class Modelu(BinaryOperator):
+    def __init__(self):
+        super().__init__("%",4)
+    def calculate(self, num1, num2):
+        return num1%num2
+
+class Max(BinaryOperator):
+    def __init__(self):
+        super().__init__("$",5)
+    def calculate(self, num1, num2):
+        return num1 if num1 > num2 else num2
+
+class Min(BinaryOperator):
+    def __init__(self):
+        super().__init__("&",5)
+    def calculate(self, num1, num2):
+        return num1 if num1 < num2 else num2
+
+class Avg(BinaryOperator):
+    def __init__(self):
+        super().__init__("@",5)
+    def calculate(self, num1, num2):
+        return (num1+num2)/2
+
+class Tilda_Op(UnaryOperator):
+    def __init__(self):
+        super().__init__("~",6)
+    def calculate(self, num1):
+        return -1 * num1
+class UnaryMinus(UnaryOperator):
+    def __init__(self):
+        super().__init__("unary_minus",7)
+    def calculate(self, num1):
+        return -1 * num1
+
+class SignMinus(UnaryOperator):
+    def __init__(self):
+        super().__init__("sign_minus",7)
+    def calculate(self, num1):
+        return -1 * num1
+
+class factorial(UnaryOperator):
+    def __init__(self):
+        super().__init__("!",6)
+    def calculate(self, num1):
+        if num1 < 0:
+            raise ValueError("Factorial of negative number")
+        num = num1
+        sum = 1
+        while num > 0:
+            sum = sum * num
+            num = num - 1
+        return sum
+class hashtag(UnaryOperator):
+    def __init__(self):
+        super().__init__("#",6)
+    def calculate(self, num1):
+        if num1 < 0:
+            raise ValueError("Hashtag of negative number")
+        num = num1
+        sum = 0
+        while num:
+            sum = sum + num % 10
+            num = num // 10
+        return sum
+
+OPERATORS = {
+    "+": Addition(),
+    "-": Minus(),
+    "/": Division(),
+    "*": Multiplication(),
+    "^": To_The_Powers(),
+    "%": Modelu(),
+    "$": Max(),
+    "@": Avg(),
+    "~": Tilda_Op(),
+    "unary_minus": UnaryMinus(),
+    "sign_minus": SignMinus(),
+    "!": factorial(),
+    "#": hashtag()
+}
