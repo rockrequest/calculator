@@ -2,11 +2,13 @@ import operator
 from enum import Enum
 from string import digits
 
+
 class TokenType(Enum):
     NUMBER = 1
     OPERATOR = 2
     LEFT_PAREN = 3
     RIGHT_PAREN = 4
+
 
 class Token:
     def __init__(self, type, value, position):
@@ -17,10 +19,12 @@ class Token:
     def __repr__(self):
         return f"Token({self.type}, {self.value}, {self.position})"
 
+
 class Tokenizer:
-    def __init__(self,expression):
+    def __init__(self, expression):
         self.expression = expression
         self.position = 0
+
     def tokenize(self):
         tokens = []
         while self.position < len(self.expression):
@@ -31,15 +35,16 @@ class Tokenizer:
                 tokens.append(self._add_number())
                 self.position += 1
             elif char == "(":
-                tokens.append(Token(TokenType.LEFT_PAREN,char,self.position))
+                tokens.append(Token(TokenType.LEFT_PAREN, char, self.position))
                 self.position += 1
             elif char == ")":
-                tokens.append(Token(TokenType.RIGHT_PAREN,char,self.position))
+                tokens.append(Token(TokenType.RIGHT_PAREN, char, self.position))
                 self.position += 1
             elif char in operator.OPERATORS:
-                tokens.append(Token(TokenType.OPERATOR,char,self.position))
+                tokens.append(Token(TokenType.OPERATOR, char, self.position))
             else:
                 raise Exception("error", char, self.position)
+
     def _add_number(self):
         start = self.position
         while self.position < len(self.expression) and self._check_if_number(self.expression[self.position]):
@@ -47,7 +52,7 @@ class Tokenizer:
         number_text = self.expression[start:self.position]
         if number_text.count(".") > 1 or number_text == ".":
             raise Exception("error", start, self.position)
-        return Token(TokenType.NUMBER, number_text,start)
+        return Token(TokenType.NUMBER, number_text, start)
 
-    def _check_if_number(self,char):
+    def _check_if_number(self, char):
         return char.isdigit() or char == "."
