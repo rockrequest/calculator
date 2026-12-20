@@ -4,7 +4,7 @@ from Operator import Operator
 
 
 class Parser:
-    def __init__(self, text_to_parse: str):
+    def __init__(self, text_to_parse: list):
         self.text_to_parse = text_to_parse
         self.queue = Queue()
         self.stack = Stack()

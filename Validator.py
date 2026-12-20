@@ -1,0 +1,48 @@
+from Tokenizer import TokenType
+from Operator import UnaryOperator, OPERATORS
+
+
+class Validator:
+    def __init__(self, token_list):
+        self.token_list = token_list
+
+    def validate(self):
+        if not self.token_list:
+            raise Exception('Token list is empty')
+        expecting_number = True
+        for index in range(len(self.token_list)):
+            token = self.token_list[index]
+            if token.type == TokenType.NUMBER:
+                if not expecting_number:
+                    raise Exception('Token number is expected')
+                expecting_number = False
+            elif token.type == TokenType.LEFT_PAREN:
+                if not expecting_number:
+                    raise Exception('Token parenthesis is expected')
+            elif token.type == TokenType.RIGHT_PAREN:
+                if expecting_number:
+                    raise Exception('Token parenthesis is expected')
+            elif token.value == "-" and expecting_number:
+                token.value = self.choose_minus(index)
+            elif isinstance(OPERATORS[token.value],UnaryOperator):
+                self.choose_unary(token,expecting_number)
+            else:
+                if expecting_number:
+                    raise Exception("Token number is expected")
+                expecting_number = True
+        if expecting_number:
+            raise Exception('Token number is expected')
+        return self.token_list
+
+
+    def choose_minus(self,index):
+        if index == 0 or self.token_list[index-1].type == TokenType.LEFT_PAREN:
+            return "sign_minus"
+        return "unary_minus"
+
+    def choose_unary(self,token,expecting_number):
+        operator = OPERATORS[token.value]
+        if operator.isLeftUnary and not expecting_number:
+            raise Exception("Token number is expected")
+        if not operator.isLeftUnary and expecting_number:
+            raise Exception("Token number is expected")
