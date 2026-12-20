@@ -14,9 +14,9 @@ class BinaryOperator(Operator):
 
 
 class UnaryOperator(Operator):
-    def __init__(self, symbol, precedence, isLeftUnary):
+    def __init__(self, symbol, precedence, is_left_unary):
         super().__init__(symbol, precedence)
-        self.isLeftUnary = isLeftUnary
+        self.isLeftUnary = is_left_unary
 
     @abstractmethod
     def calculate(self, num1):
@@ -157,6 +157,7 @@ OPERATORS = {
     "^": To_The_Powers(),
     "%": Modelu(),
     "$": Max(),
+    "&": Min(),
     "@": Avg(),
     "~": Tilda_Op(),
     "unary_minus": UnaryMinus(),

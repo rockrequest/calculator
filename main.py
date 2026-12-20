@@ -1,12 +1,15 @@
 from Calculate import Calculate
 from Parser import Parser
+from Tokenizer import Tokenizer
+from Validator import Validator
 
 
 def main():
     text = input("Enter a targil: ")
-    text2 = Parser(text)
-    text3 = text2.parse()
-    calculator = Calculate(text2.parse())
+    tokens = Tokenizer(text).tokenize()
+    validates = Validator(tokens).validate()
+    text2 = Parser(validates).parse()
+    calculator = Calculate(text2).calculate()
     print(calculator)
 
 
