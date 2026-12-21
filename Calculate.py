@@ -5,7 +5,6 @@ from Operator import Operator,BinaryOperator,UnaryOperator
 from Queue import Queue
 
 
-#מקבל ביטוי בינארי
 class Calculate:
     def __init__(self, targil: Queue):
         self.targil = targil
