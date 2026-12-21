@@ -151,7 +151,7 @@ class Factorial(UnaryOperator):
 
 class hashtag(UnaryOperator):
     def __init__(self):
-        super().__init__("#", 6,True)
+        super().__init__("#", 6,False)
 
     def calculate(self, num1):
         if num1 < 0:
