@@ -156,14 +156,16 @@ class hashtag(UnaryOperator):
         super().__init__("#", 6,False)
 
     def calculate(self, num1):
+        if not num1.is_integer():
+            raise ValueError("Hashtag can only calculate integers")
         if num1 < 0:
             raise ValueError("Hashtag of negative number")
         num = num1
-        sum = 0
+        result = 0
         while num:
-            sum = sum + num % 10
+            result = result + num % 10
             num = num // 10
-        return sum
+        return result
 
 
 OPERATORS = {
