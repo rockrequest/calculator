@@ -1,4 +1,5 @@
 from queue import Queue
+from sys import flags
 
 from Stack import Stack
 from Operator import Operator,BinaryOperator,UnaryOperator
@@ -25,7 +26,7 @@ class Calculate:
                 result = item.calculate(num1)
                 s.push(result)
             else:
-                raise Exception("Invalid operator", item)
+                raise Exception("Invalid item", item)
         final_result = s.pop()
         return final_result
 
@@ -35,4 +36,4 @@ class Calculate:
     def num_str_to_num(self, num):
         if '.' in num:
             return float(num)
-        return int(num)
+        return float(num)

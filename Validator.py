@@ -8,30 +8,30 @@ class Validator:
 
     def validate(self):
         if not self.token_list:
-            raise Exception('Token list is empty')
+            raise SyntaxError('Token list is empty')
         expecting_number = True
         for index in range(len(self.token_list)):
             token = self.token_list[index]
             if token.type == TokenType.NUMBER:
                 if not expecting_number:
-                    raise Exception('Token number is expected')
+                    raise SyntaxError('Operator is expected')
                 expecting_number = False
             elif token.type == TokenType.LEFT_PAREN:
                 if not expecting_number:
-                    raise Exception('Token parenthesis is expected')
+                    raise SyntaxError('parenthesis is expected')
             elif token.type == TokenType.RIGHT_PAREN:
                 if expecting_number:
-                    raise Exception('Token parenthesis is expected')
+                    raise SyntaxError('number is expected')
             elif token.value == "-" and expecting_number:
                 token.value = self.choose_minus(index)
             elif isinstance(OPERATORS[token.value],UnaryOperator):
                 self.choose_unary(token,expecting_number)
             else:
                 if expecting_number:
-                    raise Exception("Token number is expected")
+                    raise SyntaxError("number is expected")
                 expecting_number = True
         if expecting_number:
-            raise Exception('Token number is expected')
+            raise SyntaxError('number is expected')
         return self.token_list
 
 

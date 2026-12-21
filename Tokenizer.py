@@ -42,7 +42,7 @@ class Tokenizer:
                 tokens.append(Token(TokenType.OPERATOR, char, self.position))
                 self.position += 1
             else:
-                raise Exception("error", char, self.position)
+                raise SyntaxError(f"error: , {char}, {self.position}")
         return tokens
 
     def _add_number(self):
@@ -51,7 +51,7 @@ class Tokenizer:
             self.position += 1
         number_text = self.expression[start:self.position]
         if number_text.count(".") > 1 or number_text == ".":
-            raise Exception("error", start, self.position)
+            raise SyntaxError(f"double points or no number in position: {self.position}")
         return Token(TokenType.NUMBER, number_text, start)
 
     def _check_if_number(self, char):

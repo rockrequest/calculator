@@ -46,6 +46,8 @@ class Division(BinaryOperator):
         super().__init__("/", 2)
 
     def calculate(self, num1, num2):
+        if num2 == 0:
+            raise ValueError("Division by zero")
         return num1 / num2
 
 
@@ -62,7 +64,14 @@ class To_The_Powers(BinaryOperator):
         super().__init__("^", 3)
 
     def calculate(self, num1, num2):
-        return num1 ** num2
+        if num2 < 0 and num1 == 0:
+            raise ZeroDivisionError("Cant divide by zero")
+        if num1 < 0 and not num2.is_integer():
+            raise ValueError("Cant raise negative number to a fractional number")
+        try:
+            return num1 ** num2
+        except OverflowError:
+            raise OverflowError("result too big")
 
 
 class Modelu(BinaryOperator):
@@ -70,6 +79,8 @@ class Modelu(BinaryOperator):
         super().__init__("%", 4)
 
     def calculate(self, num1, num2):
+        if num2 == 0:
+            raise ValueError("Modelu cannot calculate zero")
         return num1 % num2
 
 
@@ -121,13 +132,15 @@ class SignMinus(UnaryOperator):
         return -1 * num1
 
 
-class factorial(UnaryOperator):
+class Factorial(UnaryOperator):
     def __init__(self):
         super().__init__("!", 6,False)
 
     def calculate(self, num1):
         if num1 < 0:
             raise ValueError("Factorial of negative number")
+        if num1 >= 171:
+            raise ValueError("Factorial of greater than 171 (limit of float in python)")
         num = num1
         sum = 1
         while num > 0:
@@ -164,7 +177,7 @@ OPERATORS = {
     "~": Tilda_Op(),
     "unary_minus": UnaryMinus(),
     "sign_minus": SignMinus(),
-    "!": factorial(),
+    "!": Factorial(),
     "#": hashtag()
 }
 
