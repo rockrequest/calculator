@@ -23,7 +23,7 @@ class Parser:
                 while not self.stack.is_empty() and self.stack.top().type != TokenType.LEFT_PAREN:
                     self.queue.enqueue(OPERATORS[self.stack.pop().value])
                 if self.stack.is_empty():
-                    raise Exception("unclosed parenthesis")
+                    raise SyntaxError("unclosed parenthesis")
                 self.stack.pop()
             else:
                 operator = OPERATORS[token.value]
@@ -39,7 +39,7 @@ class Parser:
         while not self.stack.is_empty():
             top = self.stack.pop()
             if top.type == TokenType.LEFT_PAREN:
-                raise Exception("unclosed parenthesis")
+                raise SyntaxError("unmatched ')'")
             self.queue.enqueue(OPERATORS[top.value])
         return self.queue
 

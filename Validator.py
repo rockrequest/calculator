@@ -13,6 +13,9 @@ class Validator:
         tilda_seen = False
         for index in range(len(self.token_list)):
             token = self.token_list[index]
+            if index > 0 and self.token_list[index-1].value in ("unary_minus","sign_minus"):
+                if token.type not in (TokenType.NUMBER,TokenType.LEFT_PAREN) and token.value != "-":
+                    raise SyntaxError(f'after a minus any operator instead of minus is not allowed:  {token.value}')
             if token.type == TokenType.NUMBER:
                 if not expecting_number:
                     raise SyntaxError('Operator is expected')
@@ -44,9 +47,12 @@ class Validator:
 
 
     def choose_minus(self,index):
-        if index == 0 or self.token_list[index-1].type == TokenType.LEFT_PAREN:
-            return "sign_minus"
-        return "unary_minus"
+        if index == 0:
+            return "unary_minus"
+        prev = self.token_list[index-1]
+        if prev.type == TokenType.LEFT_PAREN or prev.value == "unary_minus":
+            return "unary_minus"
+        return "sign_minus"
 
     def choose_unary(self,token,expecting_number):
         operator = OPERATORS[token.value]

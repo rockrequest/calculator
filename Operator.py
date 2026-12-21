@@ -47,7 +47,7 @@ class Division(BinaryOperator):
 
     def calculate(self, num1, num2):
         if num2 == 0:
-            raise ValueError("Division by zero")
+            raise ZeroDivisionError("Cant divide by zero")
         return num1 / num2
 
 
@@ -80,7 +80,7 @@ class Modelu(BinaryOperator):
 
     def calculate(self, num1, num2):
         if num2 == 0:
-            raise ValueError("Modelu cannot calculate zero")
+            raise ZeroDivisionError("Modelu cannot calculate zero")
         return num1 % num2
 
 
@@ -118,7 +118,7 @@ class Tilda_Op(UnaryOperator):
 
 class UnaryMinus(UnaryOperator):
     def __init__(self):
-        super().__init__("unary_minus", 7,True)
+        super().__init__("unary_minus", 2.5,True)
 
     def calculate(self, num1):
         return -1 * num1
@@ -126,7 +126,7 @@ class UnaryMinus(UnaryOperator):
 
 class SignMinus(UnaryOperator):
     def __init__(self):
-        super().__init__("sign_minus", 2.5,True)
+        super().__init__("sign_minus", 7,True)
 
     def calculate(self, num1):
         return -1 * num1
@@ -137,10 +137,12 @@ class Factorial(UnaryOperator):
         super().__init__("!", 6,False)
 
     def calculate(self, num1):
+        if not num1.is_integer():
+            raise ValueError("Factorial can only calculate integers")
         if num1 < 0:
             raise ValueError("Factorial of negative number")
         if num1 >= 171:
-            raise ValueError("Factorial of greater than 171 (limit of float in python)")
+            raise OverflowError("Factorial of greater than 171 (limit of float in python)")
         num = num1
         sum = 1
         while num > 0:
