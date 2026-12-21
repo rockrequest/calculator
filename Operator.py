@@ -126,7 +126,7 @@ class UnaryMinus(UnaryOperator):
 
 class SignMinus(UnaryOperator):
     def __init__(self):
-        super().__init__("sign_minus", 2,True)
+        super().__init__("sign_minus", 2.5,True)
 
     def calculate(self, num1):
         return -1 * num1
