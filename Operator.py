@@ -5,6 +5,8 @@ class Operator(ABC):
     def __init__(self, symbol, precedence):
         self.symbol = symbol
         self.precedence = precedence
+    def __repr__(self):
+        return f"Operator({self.symbol}, {self.precedence})"
 
 
 class BinaryOperator(Operator):
@@ -113,7 +115,7 @@ class UnaryMinus(UnaryOperator):
 
 class SignMinus(UnaryOperator):
     def __init__(self):
-        super().__init__("sign_minus", 7,True)
+        super().__init__("sign_minus", 2,True)
 
     def calculate(self, num1):
         return -1 * num1
@@ -165,3 +167,4 @@ OPERATORS = {
     "!": factorial(),
     "#": hashtag()
 }
+

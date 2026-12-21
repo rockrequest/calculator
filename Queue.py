@@ -23,4 +23,4 @@ class Queue:
         return self.position == 0
 
     def __str__(self):
-        return "".join(str(item) for item in self.queue)
+        return " ".join(str(item) for item in self.queue)

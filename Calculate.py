@@ -1,7 +1,7 @@
 from queue import Queue
 
 from Stack import Stack
-from Operator import Operator
+from Operator import Operator,BinaryOperator,UnaryOperator
 from Queue import Queue
 
 
@@ -14,34 +14,26 @@ class Calculate:
         s = Stack()
         while not self.targil.is_empty():
             item = self.targil.pop()
-            if item.replace('.', '', 1).isdigit():
-                if '.' in item:
-                    num = float(item)
-                    s.push(num)
-                else:
-                    num = int(item)
-                    s.push(num)
-            elif item in Operator.precedence_table:
-                if not s.is_empty():
-                    num2 = s.pop()
-                else:
-                    print(self.targil, "stack is empty")
-                    raise Exception("invalid expression")
-                if not s.is_empty():
-                    num1 = s.pop()
-                else:
-                    print(self.targil, "stack is empty")
-                    raise Exception("invalid expression")
-                op = Operator()
-                result = op.operator(item, num2, num1)
-                print("calcs the 2 nums: ", result)
+            if isinstance(item, (int,float,str)):
+                s.push(self.num_str_to_num(item))
+            elif isinstance(item, BinaryOperator):
+                num1 = s.pop()
+                num2 = s.pop()
+                result = item.calculate(num2, num1)
                 s.push(result)
-        if s.is_empty():
-            raise Exception("Empty expression")
+            elif isinstance(item, UnaryOperator):
+                num1 = s.pop()
+                result = item.calculate(num1)
+                s.push(result)
+            else:
+                raise Exception("Invalid operator", item)
         final_result = s.pop()
-        if not s.is_empty():
-            raise Exception("cant calc")
         return final_result
 
     def __str__(self):
         return str(self.calculate())
+
+    def num_str_to_num(self, num):
+        if '.' in num:
+            return float(num)
+        return int(num)

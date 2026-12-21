@@ -1,4 +1,4 @@
-import operator
+from Operator import OPERATORS
 from enum import Enum
 
 
@@ -32,17 +32,18 @@ class Tokenizer:
                 self.position += 1
             elif char.isdigit() or char == ".":
                 tokens.append(self._add_number())
-                self.position += 1
             elif char == "(":
                 tokens.append(Token(TokenType.LEFT_PAREN, char, self.position))
                 self.position += 1
             elif char == ")":
                 tokens.append(Token(TokenType.RIGHT_PAREN, char, self.position))
                 self.position += 1
-            elif char in operator.OPERATORS:
+            elif char in OPERATORS:
                 tokens.append(Token(TokenType.OPERATOR, char, self.position))
+                self.position += 1
             else:
                 raise Exception("error", char, self.position)
+        return tokens
 
     def _add_number(self):
         start = self.position
@@ -55,3 +56,7 @@ class Tokenizer:
 
     def _check_if_number(self, char):
         return char.isdigit() or char == "."
+
+
+    def print_tokens(self):
+        print(self.tokenize())
