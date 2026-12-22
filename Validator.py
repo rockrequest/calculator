@@ -51,7 +51,7 @@ class Validator:
                 # אונאריים שמאליים שנצמדים למספר)
                 if not expecting_number:
                     raise SyntaxError(
-                        "tilda needs to come before number or after an operator")
+                        "~ needs to come before number or after an operator")
                 if tilda_seen:  # בודק שלא מופיע ~ פעמיים לפני מספר
                     raise SyntaxError("cant use tilda twice in a row")
                 tilda_seen = True
