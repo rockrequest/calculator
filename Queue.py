@@ -1,4 +1,4 @@
-#מחלקת תור, עוזרת בחישוב parser שממיר מביטוי רגיל לpostfix
+# מחלקת תור, עוזרת בחישוב parser שממיר מביטוי רגיל לpostfix
 class Queue:
     def __init__(self):
         self.queue = []

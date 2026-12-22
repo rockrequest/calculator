@@ -2,23 +2,24 @@ from abc import ABC, abstractmethod
 
 
 class Operator(ABC):
-    #מחלקה אבסרקטית אופרטור עם תכונות בסיסיות שירשו ממנה
+    # מחלקה אבסרקטית אופרטור עם תכונות בסיסיות שירשו ממנה
     def __init__(self, symbol, precedence):
         self.symbol = symbol
         self.precedence = precedence
+
     def __repr__(self):
         return f"Operator({self.symbol}, {self.precedence})"
 
 
 class BinaryOperator(Operator):
-    #מחלקה אבסרקטית אופרטור בינארי עם תכונות בסיסיות שירשו ממנה
+    # מחלקה אבסרקטית אופרטור בינארי עם תכונות בסיסיות שירשו ממנה
     @abstractmethod
     def calculate(self, num1, num2):
         pass
 
 
 class UnaryOperator(Operator):
-    #מחלקה אבסרקטית אופרטור אונארי עם תכונות בסיסיות שירשו ממנה
+    # מחלקה אבסרקטית אופרטור אונארי עם תכונות בסיסיות שירשו ממנה
     def __init__(self, symbol, precedence, is_left_unary):
         super().__init__(symbol, precedence)
         self.isLeftUnary = is_left_unary
@@ -29,7 +30,7 @@ class UnaryOperator(Operator):
 
 
 class Addition(BinaryOperator):
-    #מחלקה אופרטור הוספה עם פונקציית חישוב
+    # מחלקה אופרטור הוספה עם פונקציית חישוב
     def __init__(self):
         super().__init__("+", 1)
 
@@ -38,7 +39,7 @@ class Addition(BinaryOperator):
 
 
 class Minus(BinaryOperator):
-    #מחלקה אופרטור חיסור עם פונקציית חישוב
+    # מחלקה אופרטור חיסור עם פונקציית חישוב
     def __init__(self):
         super().__init__("-", 1)
 
@@ -47,7 +48,7 @@ class Minus(BinaryOperator):
 
 
 class Division(BinaryOperator):
-    #מחלקה אופרטור חילוק עם פונקציית חישוב
+    # מחלקה אופרטור חילוק עם פונקציית חישוב
     def __init__(self):
         super().__init__("/", 2)
 
@@ -58,7 +59,7 @@ class Division(BinaryOperator):
 
 
 class Multiplication(BinaryOperator):
-    #מחלקה אופרטור כפל עם פונקציית חישוב
+    # מחלקה אופרטור כפל עם פונקציית חישוב
     def __init__(self):
         super().__init__("*", 2)
 
@@ -67,7 +68,7 @@ class Multiplication(BinaryOperator):
 
 
 class To_The_Powers(BinaryOperator):
-    #מחלקה אופרטור חזקה עם פונקציית חישוב
+    # מחלקה אופרטור חזקה עם פונקציית חישוב
     def __init__(self):
         super().__init__("^", 3)
 
@@ -75,7 +76,8 @@ class To_The_Powers(BinaryOperator):
         if num2 < 0 and num1 == 0:
             raise ZeroDivisionError("Cant divide by zero")
         if num1 < 0 and not num2.is_integer():
-            raise ValueError("Cant raise negative number to a fractional number")
+            raise ValueError(
+                "Cant raise negative number to a fractional number")
         try:
             return num1 ** num2
         except OverflowError:
@@ -83,7 +85,7 @@ class To_The_Powers(BinaryOperator):
 
 
 class Modelu(BinaryOperator):
-    #מחלקה אופרטור מודלו עם פונקציית חישוב
+    # מחלקה אופרטור מודלו עם פונקציית חישוב
     def __init__(self):
         super().__init__("%", 4)
 
@@ -94,7 +96,7 @@ class Modelu(BinaryOperator):
 
 
 class Max(BinaryOperator):
-    #מחלקה אופרטור מקסימום עם פונקציית חישוב
+    # מחלקה אופרטור מקסימום עם פונקציית חישוב
     def __init__(self):
         super().__init__("$", 5)
 
@@ -103,7 +105,7 @@ class Max(BinaryOperator):
 
 
 class Min(BinaryOperator):
-    #מחלקה אופרטור מינימום עם פונקציית חישוב
+    # מחלקה אופרטור מינימום עם פונקציית חישוב
     def __init__(self):
         super().__init__("&", 5)
 
@@ -112,7 +114,7 @@ class Min(BinaryOperator):
 
 
 class Avg(BinaryOperator):
-    #מחלקה אופרטור ממוצע בין 2 מספרים עם פונקציית חישוב
+    # מחלקה אופרטור ממוצע בין 2 מספרים עם פונקציית חישוב
     def __init__(self):
         super().__init__("@", 5)
 
@@ -121,36 +123,36 @@ class Avg(BinaryOperator):
 
 
 class Tilda_Op(UnaryOperator):
-    #מחלקה אופרטור שינוי סימן עם פונקציית חישוב
+    # מחלקה אופרטור שינוי סימן עם פונקציית חישוב
     def __init__(self):
-        super().__init__("~", 6,True)
+        super().__init__("~", 6, True)
 
     def calculate(self, num1):
         return -1 * num1
 
 
 class UnaryMinus(UnaryOperator):
-    #מחלקה אופרטור מינוס מספר עם פונקציית חישוב
+    # מחלקה אופרטור מינוס מספר עם פונקציית חישוב
     def __init__(self):
-        super().__init__("unary_minus", 2.5,True)
+        super().__init__("unary_minus", 2.5, True)
 
     def calculate(self, num1):
         return -1 * num1
 
 
 class SignMinus(UnaryOperator):
-    #מחלקה אופרטור מינוס ששייך למספר עם פונקציית חישוב
+    # מחלקה אופרטור מינוס ששייך למספר עם פונקציית חישוב
     def __init__(self):
-        super().__init__("sign_minus", 7,True)
+        super().__init__("sign_minus", 7, True)
 
     def calculate(self, num1):
         return -1 * num1
 
 
 class Factorial(UnaryOperator):
-    #מחלקה אופרטור עצרת עם פונקציית חישוב
+    # מחלקה אופרטור עצרת עם פונקציית חישוב
     def __init__(self):
-        super().__init__("!", 6,False)
+        super().__init__("!", 6, False)
 
     def calculate(self, num1):
         if not num1.is_integer():
@@ -158,7 +160,8 @@ class Factorial(UnaryOperator):
         if num1 < 0:
             raise ValueError("Factorial of negative number")
         if num1 >= 171:
-            raise OverflowError("Factorial of greater than 171 (limit of float in python)")
+            raise OverflowError(
+                "Factorial of greater than 171 (limit of float in python)")
         num = num1
         sum = 1
         while num > 0:
@@ -168,9 +171,9 @@ class Factorial(UnaryOperator):
 
 
 class hashtag(UnaryOperator):
-    #מחלקה אופרטור חישוב סכום ספרות עם פונקציית חישוב
+    # מחלקה אופרטור חישוב סכום ספרות עם פונקציית חישוב
     def __init__(self):
-        super().__init__("#", 6,False)
+        super().__init__("#", 6, False)
 
     def calculate(self, num1):
         if not num1.is_integer():
@@ -184,7 +187,8 @@ class hashtag(UnaryOperator):
             num = num // 10
         return result
 
-#מילון שמכיל לכל פעולה את המופע שלה
+
+# מילון שמכיל לכל פעולה את המופע שלה
 OPERATORS = {
     "+": Addition(),
     "-": Minus(),
@@ -201,4 +205,3 @@ OPERATORS = {
     "!": Factorial(),
     "#": hashtag()
 }
-
