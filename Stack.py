@@ -1,3 +1,5 @@
+#מחלקת מחסנית, עוזרת בחישוב parser שממיר מביטוי רגיל לpostfix
+#בנוסף עוזרת לחישוב ביטוי postfix בעזרת האלגורתים שבחרתי
 class Stack:
     def __init__(self):
         self.stack = []
