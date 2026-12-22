@@ -176,17 +176,13 @@ class hashtag(UnaryOperator):
         super().__init__("#", 6, False)
 
     def calculate(self, num1):
-        if not num1.is_integer():
-            raise ValueError("Hashtag can only calculate integers")
         if num1 < 0:
-            raise ValueError("Hashtag of negative number")
-        num = num1
+            raise ValueError("# works only on non-negative numbers")
         result = 0
-        while num:
-            result = result + num % 10
-            num = num // 10
-        return result
-
+        for char in str(float(num1)).split("e")[0]:
+            if char.isdigit():
+                result += int(char)
+        return float(result)
 
 # מילון שמכיל לכל פעולה את המופע שלה
 OPERATORS = {
