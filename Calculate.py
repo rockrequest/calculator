@@ -1,5 +1,5 @@
 from Stack import Stack
-from Operator import Operator,BinaryOperator,UnaryOperator
+from Operator import BinaryOperator,UnaryOperator
 from Queue import Queue
 
 #מחלקה האחראית על חישוב הביטוי מסוג postfix
@@ -9,11 +9,14 @@ class Calculate:
 
     def calculate(self):
         s = Stack()
-        while not self.targil.is_empty(): #עובר על כל הביטוי תור
+        #עובר על כל הביטוי תור
+        while not self.targil.is_empty():
             item = self.targil.pop()
-            if isinstance(item,(int,float,str)): #בודק אם מספר (כל השאר אופרטורים בשלב הזה) אם כן דוחף למחסנית את המספר
+            # בודק אם מספר (כל השאר אופרטורים בשלב הזה) אם כן דוחף למחסנית את המספר
+            if isinstance(item,(int,float,str)):
                 s.push(float(item))
-            elif isinstance(item, BinaryOperator): #אם האופרטור בינארי הוא שולף 2 מספרים מהמחסנית
+            # אם האופרטור בינארי הוא שולף 2 מספרים מהמחסנית
+            elif isinstance(item, BinaryOperator):
                 num2 = s.pop()
                 num1 = s.pop()
                 #הפוכים כי קודם שולפים את המספר השני בpop ואז את הראשון
@@ -21,15 +24,18 @@ class Calculate:
                 if abs(result) == float("inf"):
                     raise OverflowError("result too big")
                 s.push(result)
-            elif isinstance(item, UnaryOperator): #אם האופרטור אונארי הוא שולף מספר אחד מהמחסנית
+                # אם האופרטור אונארי הוא שולף מספר אחד מהמחסנית
+            elif isinstance(item, UnaryOperator):
                 num1 = s.pop()
                 result = item.calculate(num1)
                 if abs(result) == float("inf"):
                     raise OverflowError("result too big")
                 s.push(result)
             else:
-                raise Exception("Invalid item", item) #אם גם לא אופרטור יש בעיה בקלט שcalculate קיבל
-        final_result = s.pop() #האיבר האחרון שנשאר במחסנית הוא האיבר הסופי
+                # אם גם לא אופרטור יש בעיה בקלט שcalculate קיבל
+                raise Exception("Invalid item", item)
+        # האיבר האחרון שנשאר במחסנית הוא האיבר הסופי
+        final_result = s.pop()
         return final_result
 
     def __str__(self):
